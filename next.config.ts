@@ -24,9 +24,23 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: "/",
+        destination: "/blog",
+        permanent: false,
+      },
+      {
         source: "/mission",
         destination: "/missions",
         permanent: true,
+      },
+    ];
+  },
+
+  async rewrites() {
+    return [
+      {
+        source: "/blog",
+        destination: "/blog/index.html",
       },
     ];
   },

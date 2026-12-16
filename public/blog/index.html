@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Gaia Journal | Propulsion, Airspace Intelligence &amp; Space Tech — GAIA SPACE</title>
+<meta name="description" content="Field notes, mission logs and explainers from the GAIA SPACE team on in-space propulsion, ATLAS airspace intelligence and the future of the space economy." />
+<link rel="icon" href="/blog/assets/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#000407;
+    --surface:#0a0b0e;
+    --surface-2:#111317;
+    --surface-3:#1a1c20;
+    --border:#28282a;
+    --border-soft:#16181b;
+    --text:#e0e0e0;
+    --text-2:#bababd;
+    --text-3:#8a8b90;
+    --primary:#0080c8;
+    --primary-soft:rgba(0,128,200,.12);
+    --cta:linear-gradient(65deg,#7e22ce 0%,#2dd4bf 100%);
+    --glow:0 10px 70px rgba(14,35,60,1);
+    --radius:10px;
+    --mono:"Space Grotesk",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button,input{font:inherit;color:inherit}
+  .blue{color:var(--primary)}
+  .container{max-width:1280px;margin:0 auto;padding:0 40px}
+  @media (max-width:768px){.container{padding:0 20px}}
+
+  /* starfield */
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7}
+  main,header,footer{position:relative;z-index:1}
+
+  /* ---------- NAVBAR ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;height:70px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 40px;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(0,4,7,.55);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border-color:var(--border-soft)}
+  .logo{display:flex;align-items:center;gap:10px}
+  .logo img{width:40px;height:auto}
+  .nav-links{display:flex;gap:24px;font-size:14px;font-weight:400}
+  .nav-links a{position:relative;opacity:.9;transition:opacity .2s,color .2s}
+  .nav-links a:hover{opacity:1;color:#fff}
+  .nav-links a.active{color:#fff}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--primary)}
+  .dropdown{position:relative}
+  .dropdown-menu{position:absolute;top:28px;left:-14px;min-width:260px;background:#05080b;border:1px solid var(--border);border-radius:12px;padding:14px 16px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s}
+  .dropdown:hover .dropdown-menu{opacity:1;visibility:visible;transform:none}
+  .dropdown-menu a{display:block;padding:6px 0;font-size:13px}
+  .dropdown-menu small{display:block;color:var(--primary);text-transform:uppercase;font-size:12px;letter-spacing:.02em}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:4px;font-weight:400;cursor:pointer;border:0;transition:transform .15s,box-shadow .2s,opacity .2s,background .2s,border-color .2s}
+  .btn-cta{background:var(--cta);color:#fff;padding:4px 24px;font-size:15px;letter-spacing:-.01em}
+  .btn-cta:hover{box-shadow:0 0 28px rgba(126,34,206,.45);transform:translateY(-1px)}
+  .btn-outline{background:transparent;border:1px solid #6b21a8;color:var(--text);padding:8px 20px;border-radius:6px;font-size:14px}
+  .btn-outline:hover{border-color:#2dd4bf;color:#fff}
+  .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text);padding:10px 22px;border-radius:999px;font-size:14px}
+  .btn-ghost:hover{border-color:var(--primary);color:#fff;box-shadow:0 0 0 4px var(--primary-soft)}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);border-radius:6px;width:40px;height:40px;cursor:pointer}
+  .menu-btn span{display:block;width:18px;height:1.5px;background:#fff;margin:4px auto}
+  .mobile-menu{display:none}
+  @media (max-width:900px){
+    .nav{padding:0 20px}
+    .nav-links,.nav .btn-cta{display:none}
+    .menu-btn{display:block}
+    .mobile-menu{position:fixed;inset:70px 0 auto 0;z-index:49;background:rgba(0,4,7,.96);backdrop-filter:blur(30px);border-bottom:1px solid var(--border);padding:16px 20px 24px;flex-direction:column;gap:14px}
+    .mobile-menu.open{display:flex}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;padding:140px 0 120px;overflow:hidden}
+  .horizon{position:absolute;left:50%;top:78%;width:180vw;max-width:2600px;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle at 50% 0%,#0d3150 0%,#061624 18%,#02080e 40%,#000407 60%);
+    box-shadow:0 -10px 120px rgba(0,128,200,.45),0 -2px 18px rgba(80,180,255,.55),inset 0 30px 80px rgba(0,128,200,.35);pointer-events:none}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:60px;align-items:center}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+  .label-dim{color:var(--text-3)}
+  .hero h1{font-size:clamp(44px,6vw,84px);font-weight:300;line-height:1.02;letter-spacing:-.03em;margin:18px 0 22px;color:#ececec}
+  .hero p.lead{font-size:17px;color:var(--text-2);max-width:560px}
+  .search{margin-top:34px;display:flex;align-items:center;gap:12px;max-width:520px;background:rgba(10,11,14,.75);border:1px solid var(--border);border-radius:999px;padding:6px 6px 6px 20px;backdrop-filter:blur(10px);transition:border-color .2s,box-shadow .2s}
+  .search:focus-within{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+  .search svg{flex:none;opacity:.6}
+  .search input{flex:1;background:none;border:0;outline:0;font-size:15px;min-width:0}
+  .search input::placeholder{color:var(--text-3)}
+  .search .btn-cta{border-radius:999px;padding:9px 20px;font-size:14px}
+  .hero-topics{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-3)}
+  .hero-topics button{background:none;border:0;color:var(--text-2);cursor:pointer;font-size:12px;border-bottom:1px dashed #333;padding:0}
+  .hero-topics button:hover{color:var(--primary);border-color:var(--primary)}
+  .hero-panel{border:1px solid var(--border);border-radius:16px;background:linear-gradient(180deg,rgba(17,19,23,.7),rgba(5,7,10,.7));backdrop-filter:blur(8px);padding:26px;position:relative}
+  .hero-panel .corner{position:absolute;width:12px;height:12px;border-color:var(--primary);border-style:solid;opacity:.8}
+  .c1{top:-1px;left:-1px;border-width:1px 0 0 1px;border-top-left-radius:16px}
+  .c2{bottom:-1px;right:-1px;border-width:0 1px 1px 0;border-bottom-right-radius:16px}
+  .telemetry{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border-radius:10px;overflow:hidden;margin-top:18px}
+  .telemetry div{background:#07090c;padding:16px}
+  .telemetry b{display:block;font-size:34px;font-weight:300;color:#fff;letter-spacing:-.02em}
+  .telemetry span{font-size:12px;color:var(--text-3)}
+  .panel-latest{margin-top:18px;display:flex;gap:14px;align-items:center;padding-top:18px;border-top:1px solid var(--border)}
+  .panel-latest img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+  .panel-latest h4{font-size:14px;font-weight:400;line-height:1.35}
+  .panel-latest h4:hover{color:var(--primary)}
+  .live{display:inline-flex;align-items:center;gap:8px}
+  .live i{width:7px;height:7px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 10px #2dd4bf;animation:pulse 1.8s infinite}
+  @keyframes pulse{50%{opacity:.3}}
+  @media (max-width:980px){.hero-inner{grid-template-columns:1fr}.hero{min-height:auto}}
+
+  /* ---------- SECTION HEADINGS ---------- */
+  section{padding:90px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(32px,4vw,48px);font-weight:300;letter-spacing:-.02em;line-height:1.1;margin-top:10px}
+  .sec-head p{color:var(--text-2);max-width:440px;font-size:15px}
+  .rule{display:flex;align-items:center;gap:12px}
+  .rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+
+  /* ---------- FEATURED ---------- */
+  .featured{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+  .card{background:var(--surface);border:2px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px) scale(1.01);box-shadow:var(--glow);border-color:#2f3a46}
+  .media{position:relative;overflow:hidden;background:#05070a}
+  .media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.95) brightness(1)}
+  .card:hover .media img{transform:scale(1.05);filter:saturate(1.05) brightness(1.1)}
+  .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,4,7,.6))}
+  .badge-new{position:absolute;top:14px;right:14px;z-index:2;font-size:11px;font-weight:500;background:var(--cta);padding:3px 10px;border-radius:4px;color:#fff}
+  .code{font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:.06em}
+  .meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-3)}
+  .meta .dot{width:3px;height:3px;border-radius:50%;background:#555}
+  .main-story{display:grid;grid-template-rows:auto 1fr}
+  .main-story .media{aspect-ratio:16/7.6}
+  .main-story .body{padding:28px 30px 30px;display:flex;flex-direction:column;gap:14px}
+  .main-story h3{font-size:clamp(24px,2.6vw,34px);font-weight:400;line-height:1.15;letter-spacing:-.02em}
+  .main-story p{color:var(--text-2);font-size:15px}
+  .author{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-2)}
+  .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#05080b;border:1px solid var(--border);flex:none}
+  .avatar img{width:17px;height:auto}
+  .read-link{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--primary);font-weight:400}
+  .read-link svg{transition:transform .2s}
+  .card:hover .read-link svg,.read-link:hover svg{transform:translateX(4px)}
+  .body-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border-soft)}
+  .side-stack{display:flex;flex-direction:column;gap:24px}
+  .side-stack .side-card{flex:1}
+  .side-card{display:grid;grid-template-columns:140px 1fr;min-height:150px}
+  .side-card .media{height:100%}
+  .side-card .media::after{background:linear-gradient(90deg,transparent 50%,rgba(10,11,14,.9))}
+  .side-card .body{padding:18px;display:flex;flex-direction:column;gap:8px}
+  .side-card h3{font-size:16px;font-weight:400;line-height:1.3}
+  .card:hover h3{color:#fff}
+  @media (max-width:1024px){.featured{grid-template-columns:1fr}}
+  @media (max-width:520px){.side-card{grid-template-columns:1fr}.side-card .media{aspect-ratio:16/9}}
+
+  /* ---------- NEWSLETTER STRIP ---------- */
+  .strip{display:grid;grid-template-columns:1.3fr 1fr;border:1px solid var(--border);border-radius:16px;background:linear-gradient(120deg,rgba(0,128,200,.08),rgba(10,11,14,.9) 40%);overflow:hidden}
+  .strip > div{padding:34px 36px}
+  .strip > div + div{border-left:1px solid var(--border)}
+  .strip h3{font-size:26px;font-weight:300;letter-spacing:-.01em;margin:8px 0 6px}
+  .strip p{font-size:14px;color:var(--text-2)}
+  .sub-form{margin-top:20px;display:flex;gap:10px;max-width:460px}
+  .sub-form input{flex:1;min-width:0;background:#010305;border:1px solid #1b1e21;border-radius:6px;padding:11px 14px;outline:0;font-family:var(--mono);font-size:13px}
+  .sub-form input:focus{border-color:var(--primary)}
+  .sub-form .btn-cta{border-radius:6px;padding:0 20px}
+  .form-note{font-size:12px;color:var(--text-3);margin-top:10px;min-height:18px}
+  .form-note.ok{color:#2dd4bf}
+  .socials{display:flex;gap:10px;margin-top:18px}
+  .socials a{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;transition:.2s}
+  .socials a:hover{border-color:var(--primary);background:var(--primary-soft)}
+  .socials svg{width:16px;height:16px;fill:#ddd}
+  @media (max-width:860px){.strip{grid-template-columns:1fr}.strip > div + div{border-left:0;border-top:1px solid var(--border)}}
+
+  .result-line{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:13px;color:var(--text-3)}
+  .result-line b{color:var(--text);font-weight:500}
+  .clear{background:none;border:0;color:var(--primary);cursor:pointer;font-size:13px;display:none}
+  .clear.show{display:inline}
+
+  /* ---------- POST GRID ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .post{display:flex;flex-direction:column;cursor:pointer}
+  .post .media{aspect-ratio:16/10}
+  .post .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .post h3{font-size:19px;font-weight:400;line-height:1.3;letter-spacing:-.01em;transition:color .2s}
+  .post p{font-size:14px;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .post .code-row{display:flex;justify-content:space-between;align-items:center}
+  .post.hidden{display:none}
+  .post.reveal{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .empty{display:none;text-align:center;padding:60px 20px;border:1px dashed var(--border);border-radius:16px;color:var(--text-2)}
+  .empty.show{display:block}
+  .empty h4{font-size:22px;font-weight:300;color:var(--text);margin-bottom:6px}
+  .more-wrap{display:flex;justify-content:center;margin-top:44px}
+  .more{display:inline-flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:8px 10px 8px 22px;font-size:14px;cursor:pointer;transition:.2s}
+  .more:hover{border-color:var(--primary);box-shadow:var(--glow)}
+  .more .count{font-family:var(--mono);font-size:11px;color:var(--text-3)}
+  .more .arrow{width:32px;height:32px;border-radius:50%;background:var(--cta);display:grid;place-items:center}
+  @media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.sort label{display:none}}
+
+  /* ---------- QUOTES ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .quote{border:1px solid var(--border);border-left:2px solid var(--primary);border-radius:12px;padding:26px;background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+  .quote .mark{font-size:48px;line-height:.6;color:var(--primary);font-weight:500;height:22px}
+  .quote blockquote{font-size:17px;font-weight:300;line-height:1.5;color:#e6e6e6;margin:10px 0 18px}
+  .quote a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--primary)}
+  .quote a:hover{text-decoration:underline}
+  @media (max-width:900px){.quotes{grid-template-columns:1fr}}
+
+  /* ---------- PARTNER CTA ---------- */
+  .cta-box{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:40px;border:1px solid var(--border);border-radius:12px;padding:44px 50px;background:radial-gradient(ellipse at 0% 0%,rgba(126,34,206,.12),transparent 50%),radial-gradient(ellipse at 100% 100%,rgba(45,212,191,.08),transparent 50%),var(--surface)}
+  .cta-box h3{font-size:clamp(26px,3vw,36px);font-weight:300;line-height:1.15;letter-spacing:-.01em}
+  .cta-box .div{width:1px;height:90px;background:var(--border)}
+  .cta-box p{font-size:14px;color:var(--text-2);margin-bottom:16px}
+  .cta-box .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .cta-box .btn-cta{padding:9px 22px;border-radius:6px}
+  @media (max-width:860px){.cta-box{grid-template-columns:1fr;padding:32px 26px;gap:20px}.cta-box .div{display:none}}
+
+  /* ---------- FOOTER (exact gaiaspace.co.in values) ---------- */
+  .g-footer{background:#0a0b0e;width:100%}
+  .g-footer-inner{max-width:1280px;margin:0 auto;padding:40px 16px 0;color:var(--text)}
+  .g-footer-top{width:fit-content;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .g-footer-top h4{font-size:22px;font-weight:300;color:#979798}
+  .g-wordmark{margin:20px 0;width:500px;max-width:100%;height:auto}
+  .g-contact{background:#f8f3ea;color:#000;border-radius:6px;padding:6px 56px;font-size:16px;font-weight:400}
+  .g-footer-top p{margin:20px 0 8px;font-weight:300;color:#979798}
+  .g-rule{height:1px;width:100%;background:#818181}
+  .g-footer-bottom{display:flex;padding:32px 0;font-size:14px;font-weight:300;color:#bababd}
+  .g-links{display:flex;gap:20px;width:50%;justify-content:flex-start}
+  .g-links a:hover{color:#fff}
+  .g-socials{display:flex;gap:8px;width:50%;justify-content:flex-end}
+  .g-socials img{width:40px;height:40px;transition:opacity .2s}
+  .g-socials a:hover img{opacity:.75}
+  @media (max-width:767px){.g-footer-inner{padding-top:0}.g-footer-bottom{flex-direction:column}.g-links{width:100%;justify-content:space-evenly}.g-socials{width:100%;justify-content:center;margin-top:16px}}
+
+  /* reading progress for page */
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--cta);z-index:60;width:0}
+
+  /* focus */
+  :focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:4px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="progress" id="progress"></div>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav" id="nav">
+  <a href="#" class="logo" aria-label="GAIA SPACE home">
+    <img src="/blog/assets/GIcon.png" alt="GAIA SPACE" width="40" height="39" />
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#">About Us</a>
+    <a href="#">Missions</a>
+    <div class="dropdown">
+      <a href="#">Engineering ›</a>
+      <div class="dropdown-menu">
+        <a href="#">GIT-RF 200<small>Radio Frequency Gridded Ion Thruster</small></a>
+        <a href="#">Hy-RocEn<small>Hybrid Rocket Engine</small></a>
+      </div>
+    </div>
+    <a href="#">Careers</a>
+    <a href="#">Training Program</a>
+    <a href="#" class="active" aria-current="page">Journal</a>
+  </nav>
+  <a href="#" class="btn btn-cta">Contact Us</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">About Us</a><a href="#">Missions</a><a href="#">GIT-RF 200</a><a href="#">Hy-RocEn</a><a href="#">Careers</a><a href="#">Training Program</a><a href="#" class="blue">Journal</a>
+  <a href="#" class="btn btn-cta" style="align-self:flex-start;padding:8px 22px">Contact Us</a>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div>
+      <span class="label">[ The Gaia Journal ]</span>
+      <h1>Dispatches from<br/><span class="blue">the Beyond</span></h1>
+      <p class="lead">Field notes, test-stand logs and plain-language explainers from the engineers building India's next generation of in-space propulsion and space-based airspace intelligence.</p>
+      <form class="search" id="heroSearch" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input type="search" id="heroInput" placeholder="Search thrusters, ATLAS, hot-fire tests…" aria-label="Search articles" />
+        <button class="btn btn-cta" type="submit">Search</button>
+      </form>
+      <div class="hero-topics">Popular:
+        <button data-q="HyRocEn">HyRocEn</button>
+        <button data-q="ion">Ion thrusters</button>
+        <button data-q="ADS-B">ADS-B</button>
+        <button data-q="green">Green propellants</button>
+      </div>
+    </div>
+
+    <aside class="hero-panel" aria-label="Journal at a glance">
+      <span class="corner c1"></span><span class="corner c2"></span>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="label label-dim">&gt;GS_JOURNAL // STATUS</span>
+        <span class="live label" style="color:#2dd4bf"><i></i>Live</span>
+      </div>
+      <div class="telemetry">
+        <div><b id="statPosts">12</b><span>Dispatches published</span></div>
+        <div><b>6</b><span>Mission categories</span></div>
+        <div><b>2.4k</b><span>Newsletter readers</span></div>
+        <div><b>T+04</b><span>Days since last log</span></div>
+      </div>
+      <a href="#featured" class="panel-latest">
+        <img src="/blog/assets/img/HyRocEn500.webp" alt="" />
+        <div>
+          <span class="code">LATEST // MISSION LOG</span>
+          <h4>Inside HyRocEn 1kN: preparing for our first kilonewton hot-fire</h4>
+        </div>
+      </a>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= FEATURED ================= -->
+<section id="featured" style="padding-top:20px">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="label rule" style="width:100%">● Featured &amp; Trending</span>
+        <h2>This week <span class="blue">in orbit</span></h2>
+      </div>
+      <p>The stories our engineers, partners and trainees are reading the most right now.</p>
+    </div>
+
+    <div class="featured">
+      <article class="card main-story">
+        <a href="#" class="media">
+          <span class="badge-new">Main Story</span>
+          <img src="/blog/assets/img/HyRocEn500.webp" alt="HyRocEn hybrid rocket engine on the test stand" />
+        </a>
+        <div class="body">
+          <div class="meta"><span class="code">&gt;GS_LOG_012</span><span class="dot"></span><span>12 Dec 2026</span><span class="dot"></span><span>9 min read</span></div>
+          <a href="#"><h3>Inside HyRocEn 1kN: What We Learned Preparing for Our First Kilonewton Hot-Fire</h3></a>
+          <p>Doubling thrust is never just "make it bigger". From a reworked paraffin grain to restart capability and a new test-stand load path, here's the engineering story behind the campaign that takes our hybrid engine from 500 N to 1 kN.</p>
+          <div class="body-foot">
+            <div class="author"><span class="avatar"><img src="/blog/assets/GIcon.png" alt="" /></span>Propulsion Team · Dehradun Lab</div>
+            <a href="#" class="read-link">Read full log <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <div class="side-stack">
+        <article class="card side-card">
+          <a href="#" class="media"><img style="object-position:50% 85%" src="/blog/assets/img/careersMain.png" alt="Earth's horizon from orbit" /></a>
+          <div class="body">
+            <span class="code" style="color:var(--primary)">PROPULSION · 7 MIN</span>
+            <a href="#"><h3>Why Air-Breathing Electric Propulsion Could Unlock Very Low Earth Orbit</h3></a>
+            <span class="meta">08 Dec 2026</span>
+          </div>
+        </article>
+        <article class="card side-card">
+          <a href="#" class="media"><img style="object-position:50% 75%" src="/blog/assets/img/P1.png" alt="Aircraft track over the ocean" /></a>
+          <div class="body">
+            <span class="code" style="color:var(--primary)">ATLAS &amp; AIRSPACE · 6 MIN</span>
+            <a href="#"><h3>Tracking Every Flight on Earth: The Case for Space-Based ADS-B</h3></a>
+            <span class="meta">02 Dec 2026</span>
+          </div>
+        </article>
+        <article class="card side-card">
+          <a href="#" class="media"><img src="/blog/assets/img/ElevateDiscovery.png" alt="Sparks from a propulsion test" /></a>
+          <div class="body">
+            <span class="code" style="color:var(--primary)">SPACE SIMPLIFIED · 5 MIN</span>
+            <a href="#"><h3>Green Propellants 101: Why Hydrazine's Days Are Numbered</h3></a>
+            <span class="meta">26 Nov 2026</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER STRIP ================= -->
+<section style="padding:10px 0 70px">
+  <div class="container">
+    <div class="strip">
+      <div>
+        <span class="label">[ The Orbit Briefing ]</span>
+        <h3>Stay in the loop, <span class="blue">beyond Earth.</span></h3>
+        <p>One email a month: test results, mission milestones and new training cohorts. No spam, ever.</p>
+        <form class="sub-form" id="subForm" novalidate>
+          <input type="email" id="subEmail" placeholder="[ your@email.com ]" aria-label="Email address" />
+          <button class="btn btn-cta" type="submit">Subscribe →</button>
+        </form>
+        <div class="form-note" id="subNote" aria-live="polite"></div>
+      </div>
+      <div>
+        <span class="label label-dim">Follow the mission</span>
+        <h3 style="font-size:20px">Get updates as they happen</h3>
+        <p>Launch-day threads, lab reels and hiring calls go out on our socials first.</p>
+        <div class="socials">
+          <a href="https://www.linkedin.com/company/gaia-space/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></a>
+          <a href="https://x.com/GaiaSpace_2024" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a href="https://www.instagram.com/gaiaspace.india" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8Z"/></svg></a>
+          <a href="https://www.crunchbase.com/organization/gaia-space" aria-label="Crunchbase"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zm6.3 11.6a2.6 2.6 0 1 1 0-5.2c1 0 1.9.6 2.3 1.5h1.4a3.9 3.9 0 1 0 0 2.2h-1.4c-.4.9-1.3 1.5-2.3 1.5Zm7.6-5.4c-.7 0-1.3.2-1.8.6V6.5h-1.3v9.4h1.3v-.4c.5.4 1.1.6 1.8.6a3.4 3.4 0 0 0 0-6.9Zm0 5.6a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ALL POSTS ================= -->
+<div class="posts-area">
+<div id="all"></div>
+<section style="padding-top:0">
+  <div class="container">
+    <div class="sec-head" style="margin-bottom:20px">
+      <div>
+        <span class="label">[ All Dispatches ]</span>
+        <h2>Every log, <span class="blue">every launch</span></h2>
+      </div>
+    </div>
+    <div class="result-line">
+      <span id="resultText">Showing <b>12</b> dispatches</span>
+      <button class="clear" id="clearBtn">Clear filters ×</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <h4>No signal on that frequency.</h4>
+      <p>Try another keyword or category — or <button class="clear show" id="emptyClear" style="display:inline">reset filters</button>.</p>
+    </div>
+    <div class="more-wrap">
+      <button class="more" id="moreBtn"><span class="count" id="moreCount">+3</span>Load more dispatches<span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></button>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ================= QUOTES ================= -->
+<section style="padding-top:20px">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <span class="label">[ From the Test Stand ]</span>
+        <h2>Principles we <span class="blue">build by</span></h2>
+      </div>
+    </div>
+    <div class="quotes">
+      <figure class="quote"><div class="mark">“</div><blockquote>Every gram of propellant we save is another month a satellite stays useful in orbit.</blockquote><a href="#">Gaia Propulsion Playbook →</a></figure>
+      <figure class="quote"><div class="mark">“</div><blockquote>Oceans cover 70% of the planet. Radar covers almost none of it. That's the gap ATLAS is built to close.</blockquote><a href="#">ATLAS Mission Brief →</a></figure>
+      <figure class="quote"><div class="mark">“</div><blockquote>A failed hot-fire is still data. We publish what we learn so the next engineer starts further ahead.</blockquote><a href="#">Lab Notes Charter →</a></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PARTNER CTA ================= -->
+<section style="padding-top:20px">
+  <div class="container">
+    <div class="cta-box">
+      <div>
+        <span class="label">[ Partner with GAIA SPACE ]</span>
+        <h3 style="margin-top:10px">Building a mission that <span class="blue">needs to move?</span></h3>
+      </div>
+      <div class="div"></div>
+      <div>
+        <p>Talk to our team about propulsion systems, ATLAS data access, research collaborations or a guest contribution to the Journal.</p>
+        <div class="btns">
+          <a href="#" class="btn btn-cta">Book a call</a>
+          <a href="#" class="btn btn-outline">Write for the Journal</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER (matches gaiaspace.co.in) ================= -->
+<footer class="g-footer">
+  <div class="g-footer-inner">
+    <div class="g-footer-top">
+      <h4>Throttling to the Beyond</h4>
+      <img class="g-wordmark" src="/blog/assets/SvgLogo.svg" alt="GAIA SPACE" width="500" height="40" />
+      <a href="https://www.gaiaspace.co.in/contact" class="g-contact">Contact Us</a>
+      <p>© 2026 GaiaSpace and Co.</p>
+    </div>
+    <div class="g-rule"></div>
+    <div class="g-footer-bottom">
+      <nav class="g-links">
+        <a href="https://www.gaiaspace.co.in/about">About Us</a>
+        <a href="https://www.gaiaspace.co.in/careers">Careers</a>
+        <a href="https://www.gaiaspace.co.in/missions">Missions</a>
+        <a href="https://www.gaiaspace.co.in/training_program">Training Program</a>
+      </nav>
+      <div class="g-socials">
+        <a href="https://www.instagram.com/gaiaspace.india" aria-label="Instagram"><img src="/blog/assets/Instagram.png" alt="Instagram" width="40" height="40" /></a>
+        <a href="https://www.linkedin.com/company/gaia-space/" aria-label="LinkedIn"><img src="/blog/assets/Linkedin.png" alt="LinkedIn" width="40" height="40" /></a>
+        <a href="https://x.com/GaiaSpace_2024" aria-label="X"><img src="/blog/assets/X.png" alt="X" width="40" height="40" /></a>
+        <a href="https://www.crunchbase.com/organization/gaia-space" aria-label="Crunchbase"><img src="/blog/assets/CB.png" alt="Crunchbase" width="40" height="40" /></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- sample posts (replace with CMS data) ---------- */
+const IMG = f => `/blog/assets/img/${f}`;
+const POSTS = [
+  {code:"GS_LOG_011",cat:"Space Simplified",title:"RF Gridded Ion Thrusters, Explained Without the Jargon",excerpt:"Radio waves, a puff of xenon and two charged grids: how the GIT-RF turns electricity into thrust that can run for thousands of hours.",date:"2026-12-09",read:6,author:"Gaia Editorial",img:IMG("1.png"),isNew:true},
+  {code:"GS_LOG_010",cat:"Propulsion",title:"Paraffin + GOX: The Chemistry Behind Our Hybrid Rocket Engine",excerpt:"Why we chose a paraffin fuel grain with gaseous oxygen for HyRocEn, and what regression-rate data taught us about stable combustion.",date:"2026-12-04",read:8,author:"Propulsion Team",img:IMG("Roadmap01.webp"),isNew:true},
+  {code:"GS_LOG_009",cat:"ATLAS & Airspace",title:"Oceans Without Radar: The Blind Spots in Global Air Traffic",excerpt:"Most of the planet sits outside ground-radar range. We map where aircraft go dark today and what continuous tracking from orbit would change.",date:"2026-11-28",read:7,author:"ATLAS Team",img:IMG("P2.png")},
+  {code:"GS_LOG_008",cat:"Behind the Build",title:"A Day at the Dehradun R&D Lab",excerpt:"From the 7 a.m. safety brief to late-night data reviews: a walk through one test day with the team at our Uttaranchal University facility.",date:"2026-11-20",read:5,author:"Gaia Editorial",img:IMG("CareersPageJourneySection.png")},
+  {code:"GS_LOG_007",cat:"Careers & Training",title:"ITSP Cohort 1: What Our Trainees Built in Six Weeks",excerpt:"Design reviews, manufacturing and a live static fire. Highlights, projects and lessons from the first Industrial Training for Space Propulsion cohort.",date:"2026-11-12",read:6,author:"Training Team",img:IMG("newsroom2.png")},
+  {code:"GS_LOG_006",cat:"Propulsion",title:"Station-Keeping on a Budget: Electric Propulsion for Small Satellites",excerpt:"Small satellites need precise, efficient manoeuvres without a big fuel tank. A practical look at sizing an electric propulsion system for a smallsat mission.",date:"2026-11-03",read:9,author:"Propulsion Team",img:IMG("3.png")},
+  {code:"GS_LOG_005",cat:"Behind the Build",title:"From Napkin Sketch to Test Stand: The HyRocEn 500 Story",excerpt:"Late-2019 garage experiments, a 2022 hot-fire at 500 N, and the hard-won insights that became the foundation of GAIA SPACE.",date:"2026-10-24",read:8,author:"Founding Team",img:IMG("S1.png")},
+  {code:"GS_LOG_004",cat:"Space Simplified",title:"Orbital Debris and the Responsibility of Every Thruster",excerpt:"Why deorbit capability and precise collision avoidance are becoming must-haves, and how propulsion choices shape a cleaner orbital environment.",date:"2026-10-15",read:5,author:"Gaia Editorial",img:IMG("gitBG.png")},
+  {code:"GS_LOG_003",cat:"Founder's Desk",title:"Roadmap 2037: Why We're Already Thinking About Interplanetary Economics",excerpt:"Propulsion moves hardware and data creates value. A long-range look at the technology, governance and markets a multi-planet economy will need.",date:"2026-10-02",read:10,author:"Leadership Team",img:IMG("earthFooter.webp")},
+  {code:"GS_LOG_002",cat:"ATLAS & Airspace",title:"How Satellites Hear Aircraft: ADS-B Reception from 500 km Up",excerpt:"Link budgets, message collisions and antenna design: the engineering challenges of listening to thousands of aircraft from low Earth orbit.",date:"2026-09-18",read:9,author:"ATLAS Team",img:IMG("P3.png")},
+  {code:"GS_LOG_001",cat:"Careers & Training",title:"Building India's Next Propulsion Workforce with Uttaranchal University",excerpt:"How our academic partnership blends research, internships and industry-grade training to grow the next generation of space engineers.",date:"2026-09-05",read:4,author:"Training Team",img:IMG("newsroom1.png")},
+  {code:"GS_LOG_000",cat:"Behind the Build",title:"Vacuum Chamber Testing: Simulating Space on the Ground",excerpt:"Before GIT-RF flies, it has to survive a simulated vacuum. What a vacuum test campaign involves and the milestones we're targeting for 2027.",date:"2026-08-22",read:7,author:"Propulsion Team",img:IMG("S3.png")},
+];
+const PAGE = 9;
+
+const state = {q:"", shown:PAGE};
+const $ = s => document.querySelector(s);
+const grid = $("#grid");
+const fmt = d => new Date(d).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+const esc = s => s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  return POSTS.filter(p=>!q||(p.title+" "+p.excerpt+" "+p.cat).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+}
+
+function card(p,i,animate){
+  return `<article class="card post${animate?" reveal":""}" style="${animate?`animation-delay:${(i%PAGE)*50}ms`:""}" tabindex="0">
+    <div class="media">
+      ${p.isNew?'<span class="badge-new">New</span>':""}
+      <img src="${p.img}" alt="" loading="lazy" />
+    </div>
+    <div class="body">
+      <div class="code-row"><span class="code">&gt;${p.code}</span><span class="code">${p.read} MIN READ</span></div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.excerpt)}</p>
+      <div class="body-foot">
+        <div class="author"><span class="avatar"><img src="/blog/assets/GIcon.png" alt="" /></span><span>${esc(p.author)}<br/><span class="meta">${fmt(p.date)}</span></span></div>
+        <span class="read-link">Read <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </div>
+  </article>`;
+}
+
+function render(animate){
+  const list=filtered(), vis=list.slice(0,state.shown);
+  grid.innerHTML=vis.map((p,i)=>card(p,i,animate)).join("");
+  $("#empty").classList.toggle("show",list.length===0);
+  const left=list.length-vis.length;
+  $("#moreBtn").style.display=left>0?"":"none";
+  $("#moreCount").textContent=`+${left}`;
+  const filteredOn=!!state.q;
+  $("#resultText").innerHTML=`Showing <b>${vis.length}</b> of <b>${list.length}</b> dispatches${state.q?` matching “<b>${esc(state.q)}</b>”`:""}`;
+  $("#clearBtn").classList.toggle("show",!!filteredOn);
+}
+
+$("#moreBtn").addEventListener("click",()=>{
+  const before=state.shown; state.shown+=PAGE;
+  const list=filtered().slice(before,state.shown);
+  grid.insertAdjacentHTML("beforeend",list.map((p,i)=>card(p,i,true)).join(""));
+  render(false);
+});
+function reset(){state.q="";state.shown=PAGE;$("#heroInput").value="";render(true)}
+$("#clearBtn").addEventListener("click",reset);
+$("#emptyClear").addEventListener("click",reset);
+
+/* search */
+function runSearch(q){state.q=q;state.shown=PAGE;render(true);document.getElementById("all").scrollIntoView({behavior:"smooth"})}
+$("#heroSearch").addEventListener("submit",e=>{e.preventDefault();runSearch($("#heroInput").value)});
+document.querySelectorAll(".hero-topics button").forEach(b=>b.addEventListener("click",()=>{$("#heroInput").value=b.dataset.q;runSearch(b.dataset.q)}));
+
+/* newsletter (front-end only) */
+$("#subForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=$("#subEmail").value.trim(), note=$("#subNote");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){note.className="form-note";note.textContent="Please enter a valid email address.";return}
+  note.className="form-note ok";note.textContent="✓ You're on the list. Next briefing lands at the start of the month.";
+  $("#subEmail").value="";
+});
+
+$("#statPosts").textContent=POSTS.length;
+
+/* nav + progress */
+const nav=$("#nav"), prog=$("#progress");
+addEventListener("scroll",()=>{
+  nav.classList.toggle("scrolled",scrollY>20);
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(scrollY/h*100)+"%";
+},{passive:true});
+$("#menuBtn").addEventListener("click",e=>{
+  const m=$("#mobileMenu"),open=!m.classList.contains("open");
+  m.classList.toggle("open",open);e.currentTarget.setAttribute("aria-expanded",open);
+});
+
+/* starfield */
+(function(){
+  const c=$("#stars"),x=c.getContext("2d");let s=[],w,h;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";
+    s=Array.from({length:Math.round(innerWidth*innerHeight/6000)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.1*devicePixelRatio+.2,a:Math.random(),v:Math.random()*.015+.003}))}
+  function draw(){x.clearRect(0,0,w,h);for(const p of s){p.a+=p.v;const o=.25+Math.abs(Math.sin(p.a))*.6;x.fillStyle=`rgba(255,255,255,${o})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}if(!reduce)requestAnimationFrame(draw)}
+  size();draw();addEventListener("resize",size);
+})();
+
+render(false);
+</script>
+</body>
+</html>
