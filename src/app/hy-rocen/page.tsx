@@ -18,12 +18,6 @@ const cards = [
     desc: "Comprehensive support for sounding rockets with hybrid propulsion or payload deployment, from design to launch, ensuring optimal performance, reliability, and efficiency.",
     src: "/images/engineering/S2.png",
   },
-  {
-    image: "/images/engineering/ClipA3.png",
-    title: "Training Program",
-    desc: "Our exclusive student training program is designed for hands-on industry standard learning with testing of hybrid propulsion technology.",
-    src: "/images/engineering/S3.png",
-  },
 ];
 
 export default function Page() {
@@ -76,7 +70,7 @@ export default function Page() {
             </h1>
           </div>
           {/* card */}
-          <div className="mx-auto my-10 flex max-w-4xl flex-col items-center justify-between gap-4 text-[14px] font-light text-[#acacad] md:flex-row md:gap-0">
+          <div className="mx-auto my-10 flex max-w-4xl flex-col items-center justify-center gap-4 text-[14px] font-light text-[#acacad] md:flex-row md:gap-8">
             {cards.map((card, id) => (
               <div
                 key={id}
@@ -116,7 +110,8 @@ export default function Page() {
 
           <div className="flex flex-col items-center gap-2 md:w-1/2 md:max-w-1/2">
             <p className="text-center text-sm">
-              Reach out to our team directly to understand the program <br />
+              Reach out to our team directly to understand our propulsion systems{" "}
+              <br />
               and address your queries one on one.
             </p>
             <div className="flex gap-4">
@@ -126,14 +121,6 @@ export default function Page() {
                 className="text-p mt-2 flex items-center gap-2 rounded bg-linear-65 from-purple-700 to-teal-400 px-4 py-0 tracking-tight"
               >
                 <span>Contact Us</span>
-              </TransitionLinks>
-
-              <TransitionLinks
-                prefetch
-                href="/training_program"
-                className="text-p mt-2 flex items-center gap-2 rounded bg-linear-65 from-purple-700 to-teal-400 px-4 py-0 tracking-tight"
-              >
-                <span>Training Program</span>
               </TransitionLinks>
             </div>
           </div>

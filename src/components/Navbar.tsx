@@ -27,11 +27,6 @@ const navLinks = [
     title: "Careers",
     href: "/careers",
   },
-  {
-    id: 5,
-    title: "Training Program",
-    href: "/training_program",
-  },
 ];
 
 export default function Navbar() {

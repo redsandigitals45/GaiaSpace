@@ -85,28 +85,6 @@ export function JourneySection() {
               </p>
             </div>
           </span>
-          <div className="my-2 flex items-center justify-between">
-            <div className="border-primary w-[40%] border-t"></div>
-            <span className="text-h3 text-primary">OR</span>
-            <div className="border-primary w-[40%] border-t"></div>
-          </div>
-          <span className="block text-center text-[12px] leading-4 font-thin tracking-tighter">
-            <p>
-              Join our exclusive training program, designed to align your skills
-              and expertise with the rigorous standards of the global space
-              industry.
-            </p>
-            <div className="mt-2 flex justify-end">
-              <p className="text-secondary flex items-end pr-2 text-sm font-light">
-                <Link
-                  href="/training_program"
-                  className="ml-auto w-fit cursor-pointer rounded-full bg-[#1b1b1a] px-2 py-0.5"
-                >
-                  Training Program
-                </Link>
-              </p>
-            </div>
-          </span>
         </div>
       </section>
     </>

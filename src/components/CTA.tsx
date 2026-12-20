@@ -24,13 +24,11 @@ export function CTA() {
               JOIN GAIA SPACE. <br /> INNOVATE AND INSPIRE THE WORLD
             </h5>
             <Link
-              href={`${
-                router === "/careers" ? "/training_program" : "/careers"
-              }`}
+              href={`${router === "/careers" ? "/contact" : "/careers"}`}
               className="text-secondary mt-4 w-fit rounded-sm bg-linear-65 from-purple-700 to-teal-400 px-2 py-1 font-normal"
             >
               {router === "/careers"
-                ? "Training Program"
+                ? "Get In Touch"
                 : "Explore Opportunities"}
             </Link>
           </div>

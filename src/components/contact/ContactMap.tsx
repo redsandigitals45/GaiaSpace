@@ -122,12 +122,6 @@ export default function ContactMap() {
             >
               Explore Opportunities
             </Link>
-            <Link
-              href="/training_program"
-              className="rounded-full bg-[#1b1b1a] px-4 py-2"
-            >
-              Training Program
-            </Link>
           </div>
 
           {/* Divider — horizontal on mobile, vertical on md+ */}
