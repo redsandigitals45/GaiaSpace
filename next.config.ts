@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
             key: "Content-Disposition",
             value: 'inline; filename="GAIA-SPACE.vcf"',
           },
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow, noarchive",
+          },
         ],
       },
       {
@@ -41,6 +45,10 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Disposition",
             value: 'inline; filename="GAIA-SPACE.vcf"',
+          },
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow, noarchive",
           },
         ],
       },
