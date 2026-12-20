@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>GAIA SPACE — Digital Card</title>
+<meta name="description" content="GAIA SPACE — Indian deep space tech startup building space-based air traffic management (ATLAS) and next-generation in-space propulsion." />
+<meta name="theme-color" content="#000407" />
+<meta property="og:title" content="GAIA SPACE — Digital Card" />
+<meta property="og:description" content="We benefit earth from space. Propelling to the Beyond." />
+<link rel="icon" href="/card/assets/favicon.ico" />
+<link rel="apple-touch-icon" href="/card/assets/icon-192x192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#000407; --surface:#0a0b0e; --surface-2:#101216; --border:#28282a; --border-soft:#17191c;
+    --text:#e0e0e0; --text-2:#bababd; --text-3:#8a8b90;
+    --primary:#0080c8; --primary-soft:rgba(0,128,200,.14);
+    --cta:linear-gradient(65deg,#7e22ce 0%,#2dd4bf 100%);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100dvh;background:var(--bg);color:var(--text);font-family:"Space Grotesk",sans-serif;font-weight:300;line-height:1.55;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:32px 16px 40px;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .blue{color:var(--primary)}
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .ambient{position:fixed;left:50%;bottom:-75vh;width:170vh;height:110vh;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 0%,rgba(0,128,200,.20),transparent 60%);pointer-events:none;z-index:0}
+
+  /* ---------- CARD ---------- */
+  .card{position:relative;z-index:1;width:100%;max-width:440px;background:linear-gradient(180deg,rgba(16,18,22,.92),rgba(8,9,12,.96));border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6),0 10px 70px rgba(14,35,60,.9);animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+  /* banner */
+  .banner{position:relative;height:190px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#0a2236 0%,#000407 65%)}
+  .banner .horizon{position:absolute;left:50%;top:118px;width:780px;height:780px;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(circle at 50% 0%,#0e3554 0%,#06182a 16%,#020910 38%,#000407 60%);
+    box-shadow:0 -8px 70px rgba(0,128,200,.55),0 -1px 14px rgba(110,190,255,.7),inset 0 24px 60px rgba(0,128,200,.4)}
+  .banner .lights{position:absolute;inset:0;background:
+    radial-gradient(1.5px 1.5px at 38% 78%,#ffd9a0 60%,transparent),radial-gradient(1px 1px at 41% 80%,#ffd9a0 60%,transparent),
+    radial-gradient(1.2px 1.2px at 58% 79%,#ffd9a0 60%,transparent),radial-gradient(1px 1px at 61% 82%,#ffcf88 60%,transparent),
+    radial-gradient(1px 1px at 49% 86%,#ffcf88 60%,transparent);opacity:.8}
+  .orbit{position:absolute;left:50%;top:40px;width:520px;height:170px;transform:translateX(-50%) rotate(-8deg);border:1px solid rgba(255,255,255,.10);border-radius:50%}
+  .orbit::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 12px 2px rgba(120,200,255,.9);offset-path:ellipse(50% 50% at 50% 50%);animation:sat 14s linear infinite}
+  @supports not (offset-path:ellipse(50% 50%)){.orbit::after{top:-3px;left:50%}}
+  @keyframes sat{from{offset-distance:0%}to{offset-distance:100%}}
+  .chip{position:absolute;top:16px;left:16px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d8d8d8;background:rgba(0,4,7,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 14px;border-radius:10px}
+  .chip i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 8px #2dd4bf;margin-right:8px;vertical-align:1px}
+  .icon-btn{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,4,7,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:.2s}
+  .icon-btn:hover{border-color:var(--primary);background:var(--primary-soft)}
+  .icon-btn svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:1.7}
+
+  /* identity */
+  .identity{position:relative;text-align:center;padding:0 24px;margin-top:-46px}
+  .mark{width:92px;height:92px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#141a22,#05080b 70%);border:1px solid #2c3540;box-shadow:0 0 0 6px rgba(0,4,7,.9),0 0 40px rgba(0,128,200,.45)}
+  .mark img{width:46px;height:auto}
+  .wordmark{display:block;width:250px;max-width:80%;height:auto;margin:22px auto 10px}
+  .tagline{font-size:16px;color:var(--primary);font-weight:400;letter-spacing:.01em}
+  .company{font-size:12px;color:var(--text-3);letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+
+  /* actions */
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:24px 22px 6px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:10px;font-size:15px;font-weight:500;border:1px solid transparent;transition:transform .15s,box-shadow .2s,border-color .2s,background .2s}
+  .btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;flex:none}
+  .btn:active{transform:scale(.98)}
+  .btn-cta{background:var(--cta);color:#fff}
+  .btn-cta:hover{box-shadow:0 0 28px rgba(126,34,206,.45)}
+  .btn-outline{background:var(--surface);border-color:#3b2a55;color:#fff}
+  .btn-outline:hover{border-color:#2dd4bf}
+  .btn-save{grid-column:1/-1;background:transparent;border-color:var(--border);color:var(--text-2);font-weight:400;height:42px}
+  .btn-save:hover{color:#fff;border-color:var(--primary);background:var(--primary-soft)}
+
+  /* sections */
+  .section{padding:22px 22px 0}
+  .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+  .about{background:var(--surface);border:1px solid var(--border-soft);border-radius:16px;padding:22px 20px}
+  .about h2{font-size:24px;font-weight:400;letter-spacing:-.01em;line-height:1.2;margin-bottom:12px}
+  .about p{font-size:14px;color:var(--text-2)}
+  .about p + p{margin-top:10px}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+  .pillar{border:1px solid var(--border);border-radius:12px;padding:12px 10px;background:#06080b}
+  .pillar b{display:block;font-size:18px;font-weight:400;color:#fff;letter-spacing:-.01em}
+  .pillar span{display:block;font-size:11px;color:var(--text-3);line-height:1.35;margin-top:2px}
+
+  /* channels */
+  .channels{display:flex;flex-direction:column;gap:8px}
+  .ch{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--border-soft);background:var(--surface);border-radius:14px;transition:border-color .2s,transform .2s,background .2s}
+  .ch:hover{border-color:#2f3a46;background:#0d1015;transform:translateX(3px)}
+  .ch .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#05080b;border:1px solid var(--border);flex:none;transition:.2s}
+  .ch .ico svg{width:19px;height:19px;fill:#e6e6e6;transition:.2s}
+  .ch:hover .ico{border-color:var(--primary);background:var(--primary-soft)}
+  .ch:hover .ico svg{fill:#fff}
+  .ch .txt{flex:1;min-width:0}
+  .ch .txt b{display:block;font-size:15px;font-weight:500;color:#f0f0f0}
+  .ch .txt span{display:block;font-size:13px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ch .go{width:18px;height:18px;stroke:var(--text-3);fill:none;stroke-width:1.7;transition:.2s;flex:none}
+  .ch:hover .go{stroke:var(--primary);transform:translate(2px,-2px)}
+
+  /* footer */
+  .foot{text-align:center;padding:28px 22px 26px;margin-top:22px;border-top:1px solid var(--border-soft);background:#07080b}
+  .foot .t{font-size:15px;color:#979798}
+  .foot .site{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--primary)}
+  .foot .site:hover{text-decoration:underline}
+  .foot .c{font-size:12px;color:var(--text-3);margin-top:10px}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:10;background:#0d1117;border:1px solid #2b3846;color:#e8e8e8;font-size:14px;padding:10px 18px;border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.6);transition:.3s;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  :focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+  @media (max-width:340px){.actions{grid-template-columns:1fr}.pillars{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="ambient" aria-hidden="true"></div>
+
+<main class="card">
+  <!-- banner -->
+  <div class="banner" aria-hidden="false">
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="lights" aria-hidden="true"></div>
+    <span class="chip"><i></i>Digital Card</span>
+    <button class="icon-btn" id="shareBtn" aria-label="Share this card">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    </button>
+  </div>
+
+  <!-- identity -->
+  <header class="identity">
+    <div class="mark"><img src="/card/assets/GIcon.png" alt="GAIA SPACE logo mark" /></div>
+    <h1><img class="wordmark" src="/card/assets/SvgLogo.svg" alt="GAIA SPACE" /></h1>
+    <p class="tagline">Propelling to the Beyond</p>
+    <p class="company">GAIA SPACE Pvt Ltd · India</p>
+  </header>
+
+  <!-- primary actions -->
+  <nav class="actions" aria-label="Primary actions">
+    <a class="btn btn-cta" href="https://www.gaiaspace.co.in/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Website
+    </a>
+    <a class="btn btn-outline" href="https://www.gaiaspace.co.in/contact" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 6 8 7 8-7"/></svg>Contact Us
+    </a>
+    <button class="btn btn-save" id="saveBtn">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg>Save to contacts
+    </button>
+  </nav>
+
+  <!-- about -->
+  <section class="section" aria-labelledby="aboutH">
+    <div class="label">About</div>
+    <div class="about">
+      <h2 id="aboutH">We <span class="blue">benefit earth</span> from space.</h2>
+      <p>We are an Indian deep space tech startup founded in 2024, pioneering space-based air traffic management and next-generation in-space propulsion systems.</p>
+      <p>Through our ATLAS ecosystem, we are building uninterrupted global aircraft tracking and aviation operations technology across the world's airspaces. Alongside, we develop sustainable hybrid, electric and liquid green-propellant vacuum-rated thrusters to power agile, longer-lasting missions in very low Earth orbit and beyond, for a sustainable space economy.</p>
+      <div class="pillars">
+        <div class="pillar"><b>2024</b><span>Founded in India</span></div>
+        <div class="pillar"><b>ATLAS</b><span>Air traffic from orbit</span></div>
+        <div class="pillar"><b>VLEO+</b><span>Green in-space propulsion</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- channels -->
+  <section class="section" aria-labelledby="chH">
+    <div class="label" id="chH">Connect &amp; Official Channels</div>
+    <div class="channels">
+      <a class="ch" href="https://www.linkedin.com/company/gaia-space-pvt-ltd" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></span>
+        <span class="txt"><b>LinkedIn</b><span>GAIA SPACE Pvt Ltd</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ch" href="https://www.instagram.com/gaiaspace.india" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8Zm-2.1 9.7a3.3 3.3 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.3 3.3 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7a3.3 3.3 0 0 1 1.8-1.8c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.3 3.3 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"/></svg></span>
+        <span class="txt"><b>Instagram</b><span>@gaiaspace.india</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ch" href="https://x.com/GaiaSpace_2024" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></span>
+        <span class="txt"><b>X (Twitter)</b><span>@GaiaSpace_2024</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ch" href="https://www.facebook.com/people/GAIA-SPACE-INDIA/61590304863057/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></span>
+        <span class="txt"><b>Facebook</b><span>GaiaSpaceIndia</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="ch" href="https://www.crunchbase.com/organization/gaia-space" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zm6.3 11.6a2.6 2.6 0 1 1 0-5.2c1 0 1.9.6 2.3 1.5h1.4a3.9 3.9 0 1 0 0 2.2h-1.4c-.4.9-1.3 1.5-2.3 1.5Zm7.6-5.4c-.7 0-1.3.2-1.8.6V6.5h-1.3v9.4h1.3v-.4c.5.4 1.1.6 1.8.6a3.4 3.4 0 0 0 0-6.9Zm0 5.6a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Z"/></svg></span>
+        <span class="txt"><b>Crunchbase</b><span>GAIA SPACE</span></span>
+        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="t">Throttling to the Beyond</div>
+    <a class="site" href="https://www.gaiaspace.co.in/" target="_blank" rel="noopener">www.gaiaspace.co.in ↗</a>
+    <div class="c">© 2026 GaiaSpace and Co.</div>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const toast = msg => { const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); };
+
+/* Share: native sheet on phones, copy link elsewhere */
+document.getElementById("shareBtn").addEventListener("click", async () => {
+  const data={title:"GAIA SPACE — Digital Card",text:"We benefit earth from space. Propelling to the Beyond.",url:location.href};
+  try{
+    if(navigator.share){await navigator.share(data);return;}
+    await navigator.clipboard.writeText(location.href); toast("Link copied to clipboard");
+  }catch(e){ if(e.name!=="AbortError") toast("Couldn't share — copy the URL from the address bar"); }
+});
+
+/* Save contact as vCard */
+document.getElementById("saveBtn").addEventListener("click", () => {
+  const vcf=[
+    "BEGIN:VCARD","VERSION:3.0",
+    "N:;GAIA SPACE;;;","FN:GAIA SPACE","ORG:GAIA SPACE Pvt Ltd",
+    "URL:https://www.gaiaspace.co.in/",
+    "NOTE:We benefit earth from space. Indian deep space tech startup building ATLAS (space-based air traffic management) and next-generation in-space propulsion.",
+    "X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/company/gaia-space-pvt-ltd",
+    "X-SOCIALPROFILE;type=instagram:https://www.instagram.com/gaiaspace.india",
+    "X-SOCIALPROFILE;type=twitter:https://x.com/GaiaSpace_2024",
+    "X-SOCIALPROFILE;type=facebook:https://www.facebook.com/people/GAIA-SPACE-INDIA/61590304863057/",
+    "END:VCARD"
+  ].join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([vcf],{type:"text/vcard"}));
+  a.download="GAIA-SPACE.vcf"; document.body.appendChild(a); a.click(); a.remove();
+  toast("Contact card downloaded");
+});
+
+/* Starfield */
+(function(){
+  const c=document.getElementById("stars"),x=c.getContext("2d");let s=[],w,h;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,d=devicePixelRatio||1;
+  function size(){w=c.width=innerWidth*d;h=c.height=innerHeight*d;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";
+    s=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.1+.2)*d,a:Math.random()*6,v:Math.random()*.015+.003}));}
+  function draw(){x.clearRect(0,0,w,h);for(const p of s){p.a+=p.v;x.fillStyle=`rgba(255,255,255,${.2+Math.abs(Math.sin(p.a))*.6})`;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();}if(!reduce)requestAnimationFrame(draw);}
+  size();draw();addEventListener("resize",size);
+})();
+</script>
+</body>
+</html>
