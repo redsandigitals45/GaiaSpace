@@ -146,9 +146,9 @@
     <a class="btn btn-outline" href="https://www.gaiaspace.co.in/contact" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 6 8 7 8-7"/></svg>Contact Us
     </a>
-    <button class="btn btn-save" id="saveBtn">
+    <a class="btn btn-save" id="saveBtn" href="/card/gaia-space.vcf">
       <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5"/><path d="M19 8v6M16 11h6"/></svg>Save to contacts
-    </button>
+    </a>
   </nav>
 
   <!-- about -->
@@ -219,23 +219,9 @@ document.getElementById("shareBtn").addEventListener("click", async () => {
   }catch(e){ if(e.name!=="AbortError") toast("Couldn't share — copy the URL from the address bar"); }
 });
 
-/* Save contact as vCard */
+/* Save contact as vCard (hosted .vcf for native iOS & Android Contacts) */
 document.getElementById("saveBtn").addEventListener("click", () => {
-  const vcf=[
-    "BEGIN:VCARD","VERSION:3.0",
-    "N:;GAIA SPACE;;;","FN:GAIA SPACE","ORG:GAIA SPACE Pvt Ltd",
-    "URL:https://www.gaiaspace.co.in/",
-    "NOTE:We benefit earth from space. Indian deep space tech startup building ATLAS (space-based air traffic management) and next-generation in-space propulsion.",
-    "X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/company/gaia-space-pvt-ltd",
-    "X-SOCIALPROFILE;type=instagram:https://www.instagram.com/gaiaspace.india",
-    "X-SOCIALPROFILE;type=twitter:https://x.com/GaiaSpace_2024",
-    "X-SOCIALPROFILE;type=facebook:https://www.facebook.com/people/GAIA-SPACE-INDIA/61590304863057/",
-    "END:VCARD"
-  ].join("\r\n");
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob([vcf],{type:"text/vcard"}));
-  a.download="GAIA-SPACE.vcf"; document.body.appendChild(a); a.click(); a.remove();
-  toast("Contact card downloaded");
+  toast("Opening contact card…");
 });
 
 /* Starfield */

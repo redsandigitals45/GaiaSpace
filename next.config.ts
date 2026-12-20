@@ -18,6 +18,32 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        source: "/card/gaia-space.vcf",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "text/vcard; charset=utf-8",
+          },
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="GAIA-SPACE.vcf"',
+          },
+        ],
+      },
+      {
+        source: "/gaia-space.vcf",
+        headers: [
+          {
+            key: "Content-Type",
+            value: "text/vcard; charset=utf-8",
+          },
+          {
+            key: "Content-Disposition",
+            value: 'inline; filename="GAIA-SPACE.vcf"',
+          },
+        ],
+      },
     ];
   },
 
@@ -36,6 +62,10 @@ const nextConfig: NextConfig = {
       {
         source: "/card",
         destination: "/card/index.html",
+      },
+      {
+        source: "/gaia-space.vcf",
+        destination: "/card/gaia-space.vcf",
       },
     ];
   },
