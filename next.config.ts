@@ -68,6 +68,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: "/blog",
+        destination: "/blog/index.html",
+      },
+      {
         source: "/card",
         destination: "/card/index.html",
       },

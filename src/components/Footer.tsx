@@ -32,6 +32,7 @@ export default function Footer() {
             <Link href="/about">About Us</Link>
             <Link href="/careers">Careers</Link>
             <Link href="/missions">Missions</Link>
+            <Link href="/blog">Journal</Link>
           </div>
           <div className="mt-4 flex w-full justify-center gap-2 md:mt-0 md:w-1/2 md:justify-end">
             <a
@@ -47,8 +48,7 @@ export default function Footer() {
               />
             </a>
             <a
-              href="https://www.linkedin.com/company/gaia-space/
-            "
+              href="https://in.linkedin.com/company/gaia-space"
               target="_blank"
               rel="noopener noreferrer"
             >

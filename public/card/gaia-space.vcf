@@ -9,19 +9,25 @@ EMAIL;TYPE=INTERNET,WORK:info@gaiaspace.co.in
 URL;TYPE=WORK:https://www.gaiaspace.co.in/
 item1.URL:https://www.gaiaspace.co.in/card
 item1.X-ABLabel:Digital Card
+item2.URL:https://www.crunchbase.com/organization/gaia-space
+item2.X-ABLabel:Crunchbase
 ADR;TYPE=WORK:;;V Roy\, Garacharma\, Sri Vijaya Puram;South Andaman;Andaman
   & Nicobar Islands;744105;India
 NOTE:We benefit earth from space. Indian deep space tech startup building A
  TLAS (space-based air traffic management) and next-generation in-space pro
- pulsion.\nLinkedIn: https://www.linkedin.com/company/gaia-space-pvt-ltd\nI
- nstagram: https://www.instagram.com/gaiaspace.india\nX: https://x.com/Gaia
- Space_2024
-X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/company/gaia-space-p
- vt-ltd
-X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/gaiaspace.india
+ pulsion.\nLinkedIn: https://in.linkedin.com/company/gaia-space\nInstagram:
+  https://www.instagram.com/gaiaspace.india?igsh=MTBwdTVoYm14N201\nX: https
+ ://x.com/GaiaSpace_2024\nFacebook: https://www.facebook.com/people/GAIA-SP
+ ACE-INDIA/61590304863057/\nCrunchbase: https://www.crunchbase.com/organiza
+ tion/gaia-space
+X-SOCIALPROFILE;TYPE=linkedin:https://in.linkedin.com/company/gaia-space
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/gaiaspace.india?ig
+ sh=MTBwdTVoYm14N201
 X-SOCIALPROFILE;TYPE=twitter:https://x.com/GaiaSpace_2024
 X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/people/GAIA-SPACE-IN
  DIA/61590304863057/
+X-SOCIALPROFILE;TYPE=crunchbase:https://www.crunchbase.com/organization/gai
+ a-space
 PHOTO;ENCODING=b;TYPE=JPEG:/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAQCAwMDAgQDAwME
  BAQEBQkGBQUFBQsICAYJDQsNDQ0LDAwOEBQRDg8TDwwMEhgSExUWFxcXDhEZGxkWGhQWFxb/2w
  BDAQQEBAUFBQoGBgoWDwwPFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYW

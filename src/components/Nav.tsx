@@ -27,6 +27,7 @@ const navLinks = [
     ],
   },
   { id: 4, title: "Careers", href: "/careers" },
+  { id: 5, title: "Journal", href: "/blog" },
 ];
 
 export default function Nav() {
