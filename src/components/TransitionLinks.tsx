@@ -45,6 +45,8 @@ export default function TransitionLinks({
     };
   }, [autoNavigate, href, delay, router]);
 
+  const isStaticHtmlRoute = href === "/blog" || href === "/card";
+
   const handleTransition = async (
     e: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
   ) => {
@@ -52,10 +54,22 @@ export default function TransitionLinks({
     const body = document.querySelector("body");
     body?.classList.add("page-transition");
     await sleep(500);
+    if (isStaticHtmlRoute) {
+      window.location.assign(href);
+      return;
+    }
     router.push(href);
     await sleep(500);
     body?.classList.remove("page-transition");
   };
+
+  if (isStaticHtmlRoute) {
+    return (
+      <a href={href} onClick={handleTransition} className={className}>
+        {children}
+      </a>
+    );
+  }
 
   return (
     <Link
