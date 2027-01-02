@@ -666,6 +666,12 @@ export default function LoaderPreviewV2Page() {
         <span className="rounded-full bg-[#0080c8]/25 px-2.5 py-1 text-white">
           V2 Satellite
         </span>
+        <Link
+          href="/loader-preview-v3"
+          className="rounded-full px-2.5 py-1 transition hover:bg-white/10"
+        >
+          V3
+        </Link>
         <button
           type="button"
           onClick={replay}

@@ -85,18 +85,17 @@
   .pillar span{display:block;font-size:11px;color:var(--text-3);line-height:1.35;margin-top:2px}
 
   /* channels */
-  .channels{display:flex;flex-direction:column;gap:8px}
-  .ch{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--border-soft);background:var(--surface);border-radius:14px;transition:border-color .2s,transform .2s,background .2s}
-  .ch:hover{border-color:#2f3a46;background:#0d1015;transform:translateX(3px)}
-  .ch .ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:transparent;border:0;flex:none;transition:transform .2s,filter .2s;overflow:hidden}
+  .channels{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .ch{flex:0 1 calc((100% - 20px) / 3);min-width:110px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px 8px 14px;border:1px solid var(--border-soft);background:#14161a;border-radius:14px;transition:border-color .2s,transform .2s,background .2s}
+  .ch:hover{border-color:#2f3a46;background:#191c22;transform:translateY(-2px)}
+  .ch .ico{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:transparent;border:0;flex:none;transition:transform .2s,filter .2s;overflow:hidden}
   .ch .ico img{width:100%;height:100%;object-fit:contain;display:block}
   .ch .ico-x{border:1px solid rgba(255,255,255,.14)}
   .ch:hover .ico{transform:scale(1.06);filter:brightness(1.08)}
-  .ch .txt{flex:1;min-width:0}
-  .ch .txt b{display:block;font-size:15px;font-weight:500;color:#f0f0f0}
-  .ch .txt span{display:block;font-size:13px;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ch .go{width:18px;height:18px;stroke:var(--text-3);fill:none;stroke-width:1.7;transition:.2s;flex:none}
-  .ch:hover .go{stroke:var(--primary);transform:translate(2px,-2px)}
+  .ch .txt{width:100%;min-width:0}
+  .ch .txt b{display:block;font-size:13.5px;font-weight:600;color:#fff;line-height:1.25}
+  .ch .txt span{display:block;font-size:11px;color:var(--text-3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:380px){.ch{flex:0 1 calc((100% - 10px) / 2)}}
 
   /* footer */
   .foot{text-align:center;padding:28px 22px 26px;margin-top:22px;border-top:1px solid var(--border-soft);background:#07080b}
@@ -171,29 +170,24 @@
     <div class="label" id="chH">Connect &amp; Official Channels</div>
     <div class="channels">
       <a class="ch" href="https://in.linkedin.com/company/gaia-space" target="_blank" rel="noopener">
-        <span class="ico ico-li"><img src="/card/assets/social-linkedin.png" alt="" width="42" height="42" /></span>
+        <span class="ico ico-li"><img src="/card/assets/social-linkedin.png" alt="" width="46" height="46" /></span>
         <span class="txt"><b>LinkedIn</b><span>GAIA SPACE Pvt Ltd</span></span>
-        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
       <a class="ch" href="https://www.instagram.com/gaiaspace.india?igsh=MTBwdTVoYm14N201" target="_blank" rel="noopener">
-        <span class="ico ico-ig"><img src="/card/assets/social-instagram.png" alt="" width="42" height="42" /></span>
-        <span class="txt"><b>Instagram</b><span>@gaiaspace.india</span></span>
-        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <span class="ico ico-ig"><img src="/card/assets/social-instagram.png" alt="" width="46" height="46" /></span>
+        <span class="txt"><b>Instagram</b><span>gaiaspace.india</span></span>
       </a>
       <a class="ch" href="https://www.crunchbase.com/organization/gaia-space" target="_blank" rel="noopener">
-        <span class="ico ico-cb"><img src="/card/assets/social-crunchbase.webp" alt="" width="42" height="42" /></span>
-        <span class="txt"><b>Crunchbase</b><span>GAIA SPACE</span></span>
-        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <span class="ico ico-cb"><img src="/card/assets/social-crunchbase.webp" alt="" width="46" height="46" /></span>
+        <span class="txt"><b>CrunchBase</b><span>GAIA SPACE</span></span>
       </a>
       <a class="ch" href="https://x.com/GaiaSpace_2024" target="_blank" rel="noopener">
-        <span class="ico ico-x"><img src="/card/assets/social-x.png" alt="" width="42" height="42" /></span>
-        <span class="txt"><b>X (Twitter)</b><span>@GaiaSpace_2024</span></span>
-        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        <span class="ico ico-x"><img src="/card/assets/social-x.png" alt="" width="46" height="46" /></span>
+        <span class="txt"><b>X (Twitter)</b><span>GaiaSpace_2024</span></span>
       </a>
       <a class="ch" href="https://www.facebook.com/people/GAIA-SPACE-INDIA/61590304863057/" target="_blank" rel="noopener">
-        <span class="ico ico-fb"><img src="/card/assets/social-facebook.png" alt="" width="42" height="42" /></span>
+        <span class="ico ico-fb"><img src="/card/assets/social-facebook.png" alt="" width="46" height="46" /></span>
         <span class="txt"><b>Facebook</b><span>GaiaSpaceIndia</span></span>
-        <svg class="go" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
     </div>
   </section>
